@@ -18,10 +18,10 @@ Install a supported version of Node.js and npm, then create a site from the GitH
 npm create astro@latest -- --template Secd0g/InkWindow
 ```
 
-Follow the prompts to choose a project directory and install dependencies. Then start the development server:
+Follow the prompts to choose a project directory (for example, `my-inkwindow`) and install dependencies. The template is downloaded from [Secd0g/InkWindow](https://github.com/Secd0g/InkWindow). Then enter your local project directory and start the development server:
 
 ```sh
-cd your-project-name
+cd my-inkwindow
 npm run dev
 ```
 
