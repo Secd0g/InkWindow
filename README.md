@@ -14,45 +14,37 @@ InkWindow is a retro desktop-inspired blog theme built with Astro. It combines a
 
 ## Getting started
 
-Install a supported version of [Node.js](https://nodejs.org/). Then use a package manager you have installed to create a site from the GitHub template:
+Install a supported version of [Node.js](https://nodejs.org/). Then choose an installed package manager and run the corresponding commands:
 
 **npm**
 
 ```sh
-npm create astro@latest -- --template Secd0g/InkWindow
+npm create astro@latest InkWindow -- --template Secd0g/InkWindow
+cd InkWindow
+npm run dev
 ```
 
 **pnpm**
 
 ```sh
-pnpm create astro@latest --template Secd0g/InkWindow
-```
-
-When prompted, enter `my-inkwindow` as the project directory and choose to install dependencies. Once setup finishes, run:
-
-```sh
-cd my-inkwindow
+pnpm create astro@latest InkWindow --template Secd0g/InkWindow
+cd InkWindow
 pnpm dev
 ```
-
-Open the local address shown in the terminal (usually `http://localhost:4321`). If you skipped installing dependencies during setup, run `pnpm install` before `pnpm dev`. Press `Ctrl+C` to stop the server.
 
 **Yarn**
 
 ```sh
-yarn create astro --template Secd0g/InkWindow
+yarn create astro InkWindow --template Secd0g/InkWindow
+cd InkWindow
+yarn dev
 ```
+
+Follow the setup prompts and choose to install dependencies. Each command creates a local `InkWindow` directory using the [Secd0g/InkWindow](https://github.com/Secd0g/InkWindow) template. If you skip dependency installation, run `npm install`, `pnpm install`, or `yarn install` inside that directory before starting the server.
+
+Open the local address printed in the terminal (usually `http://localhost:4321`). Press `Ctrl+C` to stop the server.
 
 The `npm`, `pnpm`, and `yarn` commands must be installed and available in your terminal before use. If `npm` is not found, install Node.js (which normally includes npm), then reopen your terminal and check `node --version` and `npm --version`. See the [Node.js download page](https://nodejs.org/en/download) for installation options.
-
-Follow the prompts to choose a project directory (for example, `my-inkwindow`) and install dependencies. The template is downloaded from [Secd0g/InkWindow](https://github.com/Secd0g/InkWindow). Enter your local project directory, then start the development server with your package manager:
-
-```sh
-cd my-inkwindow
-npm run dev    # or: pnpm dev / yarn dev
-```
-
-Open the local address printed in the terminal. If you skipped dependency installation in the setup wizard, run `npm install`, `pnpm install`, or `yarn install` first.
 
 ## Configuration
 
