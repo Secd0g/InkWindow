@@ -2,6 +2,8 @@
 
 InkWindow is a retro desktop-inspired blog theme built with Astro. It combines a classic window interface with a comfortable reading layout.
 
+![InkWindow theme preview](pic.png)
+
 ## Features
 
 - Markdown posts with drafts and pagination
