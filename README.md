@@ -28,6 +28,15 @@ npm create astro@latest -- --template Secd0g/InkWindow
 pnpm create astro@latest --template Secd0g/InkWindow
 ```
 
+When prompted, enter `my-inkwindow` as the project directory and choose to install dependencies. Once setup finishes, run:
+
+```sh
+cd my-inkwindow
+pnpm dev
+```
+
+Open the local address shown in the terminal (usually `http://localhost:4321`). If you skipped installing dependencies during setup, run `pnpm install` before `pnpm dev`. Press `Ctrl+C` to stop the server.
+
 **Yarn**
 
 ```sh
