@@ -14,20 +14,36 @@ InkWindow is a retro desktop-inspired blog theme built with Astro. It combines a
 
 ## Getting started
 
-Install a supported version of Node.js and npm, then create a site from the GitHub template:
+Install a supported version of [Node.js](https://nodejs.org/). Then use a package manager you have installed to create a site from the GitHub template:
+
+**npm**
 
 ```sh
 npm create astro@latest -- --template Secd0g/InkWindow
 ```
 
-Follow the prompts to choose a project directory (for example, `my-inkwindow`) and install dependencies. The template is downloaded from [Secd0g/InkWindow](https://github.com/Secd0g/InkWindow). Then enter your local project directory and start the development server:
+**pnpm**
+
+```sh
+pnpm create astro@latest --template Secd0g/InkWindow
+```
+
+**Yarn**
+
+```sh
+yarn create astro --template Secd0g/InkWindow
+```
+
+The `npm`, `pnpm`, and `yarn` commands must be installed and available in your terminal before use. If `npm` is not found, install Node.js (which normally includes npm), then reopen your terminal and check `node --version` and `npm --version`. See the [Node.js download page](https://nodejs.org/en/download) for installation options.
+
+Follow the prompts to choose a project directory (for example, `my-inkwindow`) and install dependencies. The template is downloaded from [Secd0g/InkWindow](https://github.com/Secd0g/InkWindow). Enter your local project directory, then start the development server with your package manager:
 
 ```sh
 cd my-inkwindow
-npm run dev
+npm run dev    # or: pnpm dev / yarn dev
 ```
 
-Open the local address printed in the terminal. If you skipped dependency installation in the setup wizard, run `npm install` first.
+Open the local address printed in the terminal. If you skipped dependency installation in the setup wizard, run `npm install`, `pnpm install`, or `yarn install` first.
 
 ## Configuration
 
