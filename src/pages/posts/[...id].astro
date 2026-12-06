@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Window from '../../components/Window.astro';
+export async function getStaticPaths() { return (await getCollection('posts', ({data}) => !data.draft)).map(post => ({ params: { id: post.id }, props: { post } })); }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter(({ depth }) => depth >= 1 && depth <= 3);
+---
+<Base title={post.data.title} description={post.data.description}><div class="article-layout"><Window title={post.data.title} date={post.data.date} heading><article class="document prose"><Content/><p class="back"><a href="/" data-return-list>← Back to posts</a></p></article></Window><aside><Window title="Contents"><nav class="panel-body toc" aria-label="Table of contents">{toc.length ? <ul>{toc.map(heading => <li class:list={[`toc-level-${heading.depth}`]}><a href={`#${encodeURIComponent(heading.slug)}`}>{heading.text}</a></li>)}</ul> : <p>No table of contents for this post</p>}</nav></Window><div class="toc-actions"><a class="button" href="#top">↑ Back to top</a><a class="button" href="/" data-return-list>⌂ Home</a></div></aside></div></Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.prose pre').forEach((pre) => {
+    const code = pre.querySelector('code');
+    if (!code) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    const button = document.createElement('button');
+    button.className = 'code-copy';
+    button.type = 'button';
+    button.textContent = 'Copy';
+    button.setAttribute('aria-label', 'Copy code');
+    pre.before(wrapper);
+    wrapper.append(pre, button);
+
+    let resetTimer: ReturnType<typeof setTimeout>;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent || '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    });
+  });
+
+  try {
+    const previous = new URL(document.referrer);
+    if (previous.origin === location.origin && /^(?:\/|\/posts\/?|\/page\/\d+\/?)$/.test(previous.pathname)) {
+      document.querySelectorAll<HTMLAnchorElement>('[data-return-list]').forEach((link) => {
+        link.href = previous.pathname + previous.search + previous.hash;
+      });
+    }
+  } catch { /* Direct visits fall back to the homepage. */ }
+</script>

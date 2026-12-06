@@ -1,0 +1,5 @@
+---
+interface Props { title: string; icon?: string; class?: string; heading?: boolean; date?: Date; titleHref?: string }
+const { title, class: className = '', heading = false, date, titleHref } = Astro.props;
+---
+<section class:list={['window', className]}>{heading ? <h1 class="titlebar">{titleHref ? <a class="titlebar-link" href={titleHref}>{title}</a> : <span>{title}</span>}{date && <><span aria-hidden="true"> - </span><time class="titlebar-date" datetime={date.toISOString()}>{date.toISOString().slice(0,10)}</time></>}</h1> : <div class="titlebar">{title}</div>}<slot /></section>

@@ -1,72 +1,116 @@
-@import 'tailwindcss';
-@import './tokens.css';
-@import './monoline.css';
-@import './theme.css';
+@import '@fontsource-variable/inter';
 
-/*
-  Tailwind utilities read the tokens through @theme inline: bg-background,
-  text-foreground, border-border, font-prose, max-w-content and so on.
-  There is no dark: variant -- light-dark() in tokens.css covers both modes.
-*/
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-on-primary: var(--on-primary);
+:root{font-family:Tahoma,"Microsoft YaHei",sans-serif;color:#222;background:#ecece9;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh}a{color:#000080}a:focus-visible{outline:2px dotted #000;outline-offset:3px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;z-index:10;background:#fff;padding:8px}.site-shell{max-width:1040px;margin:0 auto;padding:24px 24px 0}.site-header{background:#c0c0c0;padding:4px;box-shadow:inset 1px 1px #fff,inset 2px 2px #dfdfdf,inset -1px -1px #111,inset -2px -2px #808080}.header-title{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 13px;background:linear-gradient(90deg,#000080,#1084d0);color:white}.header-title a{font-weight:bold;font-size:18px;text-decoration:none;color:white}.header-title span{font-size:12px}.site-header nav{display:flex;gap:4px;padding:7px 5px 4px}.site-header nav a,.button{display:inline-block;padding:7px 17px;color:#111;text-decoration:none;background:#c0c0c0;font-size:13px;box-shadow:inset 1px 1px #fff,inset 2px 2px #dfdfdf,inset -1px -1px #111,inset -2px -2px #808080}.site-header nav a[aria-current=page],.site-header nav a:active,.button:active{box-shadow:inset 1px 1px #555,inset 2px 2px #888,inset -1px -1px #fff;background:#dedede}.site-shell main{min-height:60vh}.home-intro{padding:58px 4px 38px;max-width:700px}.eyebrow{font:bold 11px monospace;letter-spacing:.09em;color:#006d6d}.home-intro h1,.page-heading h1{font-size:clamp(28px,4vw,40px);margin:14px 0}.home-intro>p:not(.eyebrow),.page-heading>p:not(.eyebrow){color:#555;font-size:15px;line-height:1.8}.home-intro .button{margin-top:12px}.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}.window{background:#c0c0c0;padding:4px;box-shadow:inset 1px 1px #fff,inset 2px 2px #dfdfdf,inset -1px -1px #111,inset -2px -2px #808080}.titlebar{padding:7px 9px;background:linear-gradient(90deg,#000080,#1084d0);color:white;font-size:13px;font-weight:bold}.panel-body,.document{background:#fff;padding:20px;border:2px inset #ddd;margin-top:4px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#666;margin-bottom:8px}.section-heading p{margin:0}.post-list{border-top:1px solid #d2d2d2}.post-row{display:flex;align-items:center;gap:20px;padding:18px 4px;border-bottom:1px solid #ddd;text-decoration:none;color:#222}.post-row:hover{background:#f1f3f6}.post-info{display:grid;gap:7px;flex:1;min-width:0}.post-info strong{font-size:15px;color:#000080;text-decoration:underline}.post-info small{color:#666;font-size:13px;line-height:1.5}.post-row time{font:12px monospace;color:#666;white-space:nowrap}.about-panel{font-size:13px;line-height:1.8}.about-panel p:first-child{margin-top:0}.page-heading{padding:46px 4px 28px}.page-heading h1{margin-bottom:8px}.page-heading p{margin:8px 0}.document{padding:34px 40px;min-height:260px}.prose{font-size:15px;line-height:1.9}.prose h1{font-size:30px;line-height:1.3;margin:0 0 12px}.prose h2{font-size:20px;margin-top:2em}.prose h2:first-child{margin-top:0}.prose img{max-width:100%}.prose pre{overflow:auto;padding:16px}.prose blockquote{border-left:3px solid #808080;margin-left:0;padding-left:16px;color:#555}.article-meta{font-size:12px;color:#666;border-bottom:1px solid #ddd;padding-bottom:20px;margin-bottom:25px}.breadcrumb{margin:36px 2px 14px;color:#666;font-size:13px}.back{border-top:1px solid #ddd;padding-top:20px;margin-top:40px}.site-footer{border-top:1px solid #bbb;margin-top:55px;padding:20px 2px 30px;display:flex;justify-content:space-between;gap:12px;color:#666;font-size:12px}@media(max-width:700px){.site-shell{padding:12px 12px 0}.home-intro{padding:38px 4px 28px}.home-grid{grid-template-columns:1fr;gap:16px}.page-heading{padding:35px 4px 24px}.document{padding:25px 20px}.post-row{gap:10px}.post-row time{font-size:10px}.site-footer{flex-wrap:wrap}.header-title span{font-size:11px}}
 
-  --font-prose: var(--font-body);
-  --font-ui: var(--font-heading);
-  --font-mono: var(--font-mono);
+.titlebar{margin:0}.page-window{margin-top:40px}
 
-  --container-content: var(--content-width);
-  --container-wide: var(--wide-width);
+.listing-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start;margin-top:40px}.listing-layout .post-row strong{font-size:15px;color:#000080;text-decoration:underline}@media(max-width:700px){.listing-layout{grid-template-columns:1fr;gap:16px;margin-top:24px}}
 
-  --radius-DEFAULT: var(--radius);
+.listing-layout .post-row{justify-content:space-between;padding:9px 4px}
+
+/* Classic interface typography and Markdown reading styles. */
+:root{font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px}
+.titlebar,.listing-layout .post-row strong{font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif}
+.prose{font-family:'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;font-size:13px;line-height:1.7;color:#000;overflow-wrap:break-word}
+.prose h1,.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{line-height:1.3;margin:1.6em 0 .6em;letter-spacing:-.01em}
+.prose h1{font-size:1.6em}.prose h2{font-size:1.3em;padding-bottom:.3em;border-bottom:1px solid #c0c0c0}.prose h3{font-size:1.1em}
+.prose > :first-child{margin-top:0}.prose p,.prose ul,.prose ol,.prose blockquote,.prose table{margin:.9em 0}.prose ul,.prose ol{padding-left:1.4em}
+.prose a{color:#000080;text-decoration:underline;text-underline-offset:2px}.prose blockquote{margin-left:0;padding:.2em 1em;border-left:3px solid #aaa;color:#555}
+.prose code,.prose pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.prose :not(pre)>code{font-size:.9em;background:#eee;border:1px solid #c0c0c0;padding:.1em .35em}
+.prose pre{max-width:100%;overflow-x:auto;padding:14px 16px;border:1px solid #c0c0c0;font-size:13px;line-height:1.6}.prose pre code{background:none;border:0;padding:0;font-size:inherit}
+.prose table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;font-size:13px}.prose th,.prose td{border:1px solid #aaa;padding:6px 10px}.prose th{background:#eee}.prose hr{border:0;border-top:1px solid #aaa;margin:2em 0}
+.prose img{height:auto}.prose .article-meta{font-family:'Helvetica Neue',Arial,'PingFang SC',sans-serif}.prose .back{margin-top:40px}
+
+.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}.article-layout aside{position:sticky;top:16px}.toc{font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-size:13px;line-height:1.6}.toc ul{list-style:none;margin:0;padding:0}.toc li+li{margin-top:8px}.toc .toc-level-2{padding-left:12px}.toc .toc-level-3{padding-left:24px}.toc a{overflow-wrap:anywhere}.toc p{margin:0;color:#666}@media(max-width:700px){.article-layout{grid-template-columns:1fr;gap:16px}.article-layout aside{position:static;grid-row:1}}
+
+/* Reading typography: serif headings, comfortable Chinese body text. */
+:root{font-size:15px;font-family:'Helvetica Neue',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif}
+.titlebar,.listing-layout .post-row strong{font-family:'Helvetica Neue',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif}
+.prose{font-family:'Helvetica Neue',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.9;letter-spacing:.01em;color:#2e405b}
+.prose h1,.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{font-family:'HiraMinProN-W6','Songti SC','Noto Serif CJK SC','SimSun',serif;letter-spacing:0;line-height:1.45;color:#24344d}
+.prose h1{font-size:1.8em}.prose h2{font-size:1.4em}.prose h3{font-size:1.18em}
+.prose p,.prose ul,.prose ol,.prose blockquote,.prose table{margin:1.1em 0}.prose li+li{margin-top:.35em}
+.prose code,.prose pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:0}.prose pre{font-size:13px;line-height:1.65}
+@media(max-width:700px){.prose{font-size:15px;line-height:1.85}}
+
+/* Match the reference theme's title hover interaction. */
+.listing-layout .post-row:hover{background:transparent}
+.listing-layout .post-row strong{padding:1.5px;transition:color .3s ease-in-out,background-color .3s ease-in-out,text-decoration-color .3s ease-in-out}
+.listing-layout .post-row:hover strong,.listing-layout .post-row:focus-visible strong{color:#fff;background:#2e405b;text-decoration-color:#2e405b}
+
+.article-layout{margin-top:40px}@media(max-width:700px){.article-layout{margin-top:24px}}
+.article-layout > .window > .titlebar{font-size:17px;line-height:1.4}
+.article-layout > .window > .titlebar,.article-layout aside .titlebar{font-family:'HiraMinProN-W6','Songti SC','Noto Serif CJK SC','SimSun',serif;font-size:1.8em;line-height:1.45}
+
+.article-layout > .window > .titlebar{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.titlebar-date{font:14px/1.4 'Helvetica Neue',Arial,sans-serif;white-space:nowrap}@media(max-width:400px){.article-layout > .window > .titlebar{flex-wrap:wrap}}
+
+/* Tearsheet font pairing: Piazzolla for reading, Barlow for headings. */
+:root{font-family:'Piazzolla',Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif}
+.prose,.about-panel{font-family:'Piazzolla',Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif}
+.titlebar,.article-layout > .window > .titlebar,.article-layout aside .titlebar,.listing-layout .post-row strong{font-family:'Barlow Semi Condensed','Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:24px;font-weight:700;line-height:1.35}
+.prose h1,.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{font-family:'Barlow Semi Condensed','Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif}
+.titlebar-date,.post-row time,.toc{font-family:'Barlow Semi Condensed','Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif}
+@media(max-width:700px){.titlebar,.article-layout > .window > .titlebar,.article-layout aside .titlebar,.listing-layout .post-row strong{font-size:21px}}
+.listing-layout .post-row strong,.listing-layout .post-row time{font-size:16px;line-height:1.4}
+
+.article-layout > .window > .titlebar{display:block}.titlebar-date{white-space:normal}
+.article-layout .titlebar-date{font:inherit}
+
+/* Markdown surfaces follow the reference's Win98 palette. */
+.prose h2{border-bottom:1px solid #808080;padding-bottom:.3em}
+.prose blockquote{border-left:3px solid #808080;color:#404040;padding:.2em 1em}
+.prose :not(pre)>code{background:#c0c0c0;border:1px solid #808080;border-radius:5px;padding:.1em .35em}
+.prose pre{border:1px solid #808080;border-radius:0;padding:14px 16px;overflow-x:auto;max-width:100%}
+.prose pre code{background:none;border:0;border-radius:0;padding:0}
+.prose th,.prose td{border:1px solid #808080;padding:6px 10px}.prose th{background:transparent}
+.prose hr{border-top:1px solid #808080}.prose img{border-radius:8px}
+
+/* Win98 sunken code fields and raised table headings. */
+.prose pre{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+.prose th{background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+
+/* Recessed grey code surfaces and framed article images. */
+.prose pre{background-color:#c0c0c0!important}
+.prose :not(pre)>code{background:#c0c0c0;border:1px solid #808080;color:#111}
+.prose img{border:2px solid;border-color:#808080 #fff #fff #808080;border-radius:0;padding:3px;background:#c0c0c0;box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #dfdfdf}
+
+.toc-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.toc-actions .button{flex:1;text-align:center;white-space:nowrap}
+.prose h1{border-bottom:1px solid #808080;padding-bottom:.3em}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px;font-size:13px;color:#444}.pagination .button{white-space:nowrap}.pagination [aria-current]{text-align:center}
+
+/* Load the primary faces early so text does not switch fonts after painting. */
+@font-face{font-family:'Piazzolla';font-style:normal;font-weight:400;font-display:block;src:url('@fontsource/piazzolla/files/piazzolla-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Piazzolla';font-style:normal;font-weight:600;font-display:block;src:url('@fontsource/piazzolla/files/piazzolla-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Piazzolla';font-style:italic;font-weight:400;font-display:block;src:url('@fontsource/piazzolla/files/piazzolla-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:500;font-display:block;src:url('@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:700;font-display:block;src:url('@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-700-normal.woff2') format('woff2')}
+
+/* Keep long tables of contents scrollable within the viewport. */
+@media(min-width:701px){
+  .article-layout aside{max-height:calc(100dvh - 32px);display:flex;flex-direction:column;min-height:0}
+  .article-layout aside > .window{display:flex;flex-direction:column;min-height:0}
+  .article-layout aside .toc{overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-color:#808080 #dfdfdf}
+  .toc-actions{flex-shrink:0}
 }
 
-@layer base {
-  html {
-    font-family: var(--font-body);
+.titlebar-link{color:inherit;text-decoration:none}.titlebar-link:hover{text-decoration:underline}.titlebar-link:focus-visible{outline-color:#fff}
 
-    /* Anchor links and :target land below a sticky header */
-    scroll-padding-block-start: 5rem;
-  }
+/* Site-wide typeface */
+:root,.prose,.about-panel,.titlebar,.article-layout > .window > .titlebar,.article-layout aside .titlebar,.listing-layout .post-row strong,.prose h1,.prose h2,.prose h3,.prose h4,.prose h5,.prose h6,.titlebar-date,.post-row time,.toc,.prose .article-meta,.eyebrow{font-family:"Inter Variable",Roboto,"Segoe UI","Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif}
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-heading);
-    text-wrap: balance;
-  }
+/* Comfortable reading typography for article content. */
+.prose{font-size:18px;line-height:1.65;letter-spacing:normal;color:#0e0e0e}
+@media(max-width:700px){.prose{font-size:16px;line-height:1.65}}
 
-  /* Tailwind preflight strips underlines. Body links must not rely on color
-     alone (WCAG 1.4.1), and Lighthouse's link-in-text-block audit checks it. */
-  p a,
-  li a {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-  }
+.code-block{position:relative;margin:1.1em 0}
+.prose .code-block pre{margin:0;padding-top:48px}
+.code-copy{position:absolute;top:8px;right:8px;padding:5px 10px;border:0;background:#c0c0c0;color:#111;font-family:inherit;font-size:13px;line-height:1.3;cursor:pointer;box-shadow:inset 1px 1px #fff,inset 2px 2px #dfdfdf,inset -1px -1px #111,inset -2px -2px #808080}
+.code-copy:active{box-shadow:inset 1px 1px #555,inset 2px 2px #888,inset -1px -1px #fff}
+.code-copy:focus-visible{outline:2px dotted #000;outline-offset:2px}
 
-  :focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-}
+.listing-sidebar{display:grid;gap:20px}
+.search-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search-form label{width:100%;font-size:13px}
+.search-form input{min-width:0;flex:1;padding:7px 8px;border:2px inset #ddd;background:#fff;color:#111;font:inherit}
+.search-form .button{border:0;cursor:pointer;font-family:inherit}
+.search-form-wide{padding:0;border:0;margin:0 0 20px;max-width:500px}

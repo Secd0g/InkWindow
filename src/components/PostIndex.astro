@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Window from './Window.astro';
+import { site } from '../config';
+interface Props { posts: CollectionEntry<'posts'>[]; currentPage: number; totalPages: number }
+const { posts, currentPage, totalPages } = Astro.props;
+const pageUrl = (page: number) => page === 1 ? '/' : `/page/${page}/`;
+---
+<Base title="All Posts"><div class="listing-layout"><Window title={site.title} titleHref="/" heading><div class="panel-body"><div class="post-list">{posts.map(post => <a class="post-row" href={`/posts/${post.id}/`}><strong>{post.data.title}</strong><time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0,10)}</time></a>)}</div>{totalPages > 1 && <nav class="pagination" aria-label="Post pagination">{currentPage > 1 ? <a class="button" href={pageUrl(currentPage - 1)}>← Previous</a> : <span></span>}<span aria-current="page">Page {currentPage} / {totalPages}</span>{currentPage < totalPages ? <a class="button" href={pageUrl(currentPage + 1)}>Next →</a> : <span></span>}</nav>}</div></Window><aside class="listing-sidebar"><Window title="About"><div class="panel-body about-panel"><p>{site.aboutSummary}</p><a href="/about/">More about me →</a></div></Window><Window title="Search"><form class="panel-body search-form" action="/search/" method="get" role="search"><label for="site-search">Search titles and content</label><input id="site-search" type="search" name="q" placeholder="Enter keywords" required /><button class="button" type="submit">Search</button></form></Window></aside></div></Base>

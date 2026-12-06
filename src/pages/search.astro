@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+---
+<Base title="Search posts">
+  <div class="page-window">
+    <Window title="Search posts" heading>
+      <div class="panel-body">
+        <form class="search-form search-form-wide" action="/search/" method="get" role="search">
+          <label for="search-query">Search titles and content</label>
+          <input id="search-query" type="search" name="q" placeholder="Enter keywords" required />
+          <button class="button" type="submit">Search</button>
+        </form>
+        <p id="search-status" role="status" aria-live="polite"></p>
+        <div id="search-results" class="post-list"></div>
+        <p><a href="/">← Back to posts</a></p>
+      </div>
+    </Window>
+  </div>
+</Base>
+
+<script>
+  const query = new URLSearchParams(location.search).get('q')?.trim() || '';
+  const input = document.querySelector<HTMLInputElement>('#search-query')!;
+  const status = document.querySelector<HTMLElement>('#search-status')!;
+  const results = document.querySelector<HTMLElement>('#search-results')!;
+  input.value = query;
+
+  if (query) {
+    status.textContent = 'Searching…';
+    try {
+      const response = await fetch('/search-index.json');
+      if (!response.ok) throw new Error('Search index unavailable');
+      const posts: { id: string; title: string; description: string; body: string; date: string }[] = await response.json();
+      const needle = query.toLocaleLowerCase();
+      const matches = posts.filter((post) => `${post.title}\n${post.description}\n${post.body}`.toLocaleLowerCase().includes(needle));
+      status.textContent = matches.length ? `Found ${matches.length} matching posts` : 'No posts found. Try another search.';
+      for (const post of matches) {
+        const link = document.createElement('a');
+        link.className = 'post-row';
+        link.href = `/posts/${post.id}/`;
+        const title = document.createElement('strong');
+        title.textContent = post.title;
+        const date = document.createElement('time');
+        date.dateTime = post.date;
+        date.textContent = post.date;
+        link.append(title, date);
+        results.append(link);
+      }
+    } catch {
+      status.textContent = 'Search is unavailable. Please refresh and try again.';
+    }
+  } else {
+    status.textContent = '请Enter keywordsSearch posts。';
+  }
+</script>

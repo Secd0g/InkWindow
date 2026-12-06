@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import Window from '../../components/Window.astro';
+import { Content, frontmatter } from '../../content/about/index.md';
+---
+<Base title={frontmatter.title}><Window title={frontmatter.title} class="page-window" heading><article class="document prose"><Content /></article></Window></Base>

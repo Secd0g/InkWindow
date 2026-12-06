@@ -1,0 +1,6 @@
+---
+import PostIndex from '../../components/PostIndex.astro';
+import { getPublishedPosts, postsPerPage } from '../../lib/posts';
+const posts = await getPublishedPosts();
+---
+<PostIndex posts={posts.slice(0, postsPerPage)} currentPage={1} totalPages={Math.ceil(posts.length / postsPerPage)} />
